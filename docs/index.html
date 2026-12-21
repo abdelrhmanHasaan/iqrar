@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إقرار — سجل لا يُثبَّت إلا بموافقة</title>
+<meta name="description" content="إقرار: رسالة عربية أو صورة تتحوّل إلى سجل مُهيكل، ولا يُثبَّت إلا بعد موافقة إنسان.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a5331f'/%3E%3Cpath d='M18 33l9 9 19-21' fill='none' stroke='%23f7f2e7' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #f3ede0;
+    --paper-2: #fbf8f0;
+    --paper-3: #efe7d6;
+    --ink: #1b1a17;
+    --ink-2: #57514a;
+    --ink-3: #8b8377;
+    --line: #ded3bd;
+    --line-2: #c9bda3;
+    --seal: #a5331f;
+    --seal-soft: #f0d9d3;
+    --green: #2c6249;
+    --green-soft: #d9e6dc;
+    --gold: #a9842f;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    --sans: "Noto Sans Arabic", "Segoe UI", "Helvetica Neue", Tahoma, Arial, sans-serif;
+    --serif: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 85% -10%, #fffdf7 0%, rgba(255,253,247,0) 60%),
+      repeating-linear-gradient(0deg, rgba(27,26,23,.018) 0 1px, transparent 1px 3px),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 22px 64px; }
+
+  /* ---------- masthead ---------- */
+  .masthead { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 32px; padding-bottom: 18px; border-bottom: 3px double var(--line-2); }
+  .brand { display: flex; align-items: baseline; gap: 12px; }
+  .brand .mark { font-family: var(--serif); font-size: 44px; font-weight: 700; letter-spacing: -.5px; line-height: 1; }
+  .brand .mark::after { content: ""; display: inline-block; width: 9px; height: 9px; margin-inline-start: 7px; border-radius: 50%; background: var(--seal); vertical-align: 6px; }
+  .brand .sub { font-family: var(--mono); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-3); }
+  .tagline { margin: 0; max-width: 46ch; color: var(--ink-2); font-size: 15px; }
+  .masthead .spacer { flex: 1; }
+  .badge { font-family: var(--mono); font-size: 11px; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 11px; background: var(--paper-2); white-space: nowrap; }
+
+  /* ---------- stage rail ---------- */
+  .rail { display: flex; align-items: flex-start; margin: 22px 0 26px; }
+  .stage { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .stage::before { content: ""; position: absolute; top: 17px; right: 50%; width: 100%; border-top: 1px dashed var(--line-2); }
+  .stage:first-child::before { display: none; }
+  .stage .dot { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line-2); background: var(--paper-2); color: var(--ink-3); display: grid; place-items: center; font-family: var(--serif); font-size: 17px; position: relative; z-index: 1; transition: .25s; }
+  .stage .name { display: block; margin-top: 7px; font-size: 13px; color: var(--ink-3); }
+  .stage .hint { display: block; font-size: 10.5px; color: var(--ink-3); opacity: .75; font-family: var(--mono); }
+  .stage.done .dot { background: var(--ink); border-color: var(--ink); color: var(--paper-2); }
+  .stage.done .name { color: var(--ink); }
+  .stage.now .dot { background: var(--green); border-color: var(--green); color: #fff; box-shadow: 0 0 0 4px rgba(44,98,73,.14); }
+  .stage.now .name { color: var(--green); font-weight: 600; }
+
+  /* ---------- layout ---------- */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .rail { grid-template-columns: repeat(4, 1fr); } }
+
+  .card { background: var(--paper-2); border: 1px solid var(--line); border-radius: 14px; padding: 20px 20px 22px; box-shadow: 0 1px 0 #fff inset, 0 10px 24px -22px rgba(27,26,23,.5); }
+  .card + .card { margin-top: 20px; }
+  .card h2 { margin: 0 0 3px; font-family: var(--serif); font-size: 21px; font-weight: 700; }
+  .card .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 14px; }
+
+  /* ---------- input ---------- */
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .chip { font: inherit; font-size: 13px; border: 1px solid var(--line-2); background: var(--paper); color: var(--ink-2); border-radius: 999px; padding: 5px 13px; cursor: pointer; transition: .15s; }
+  .chip:hover { border-color: var(--ink-3); color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper-2); }
+  .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+  .tab { font: inherit; font-size: 14px; background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 14px; color: var(--ink-3); cursor: pointer; margin-bottom: -1px; }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--seal); font-weight: 600; }
+  textarea {
+    width: 100%; min-height: 132px; resize: vertical; font-family: var(--sans); font-size: 17px; line-height: 1.8;
+    color: var(--ink); background: var(--paper); border: 1px solid var(--line-2); border-radius: 10px; padding: 13px 15px; outline: none;
+  }
+  textarea:focus { border-color: var(--ink-3); box-shadow: 0 0 0 3px rgba(27,26,23,.05); }
+  .drop { display: flex; flex-direction: column; align-items: center; gap: 8px; border: 1.5px dashed var(--line-2); border-radius: 10px; padding: 18px; text-align: center; color: var(--ink-3); background: var(--paper); cursor: pointer; transition: .15s; }
+  .drop:hover, .drop.over { border-color: var(--seal); color: var(--ink-2); background: #fdf9f1; }
+  .drop input { display: none; }
+  .drop img { max-height: 210px; max-width: 100%; border-radius: 6px; display: block; box-shadow: 0 2px 10px -6px #000; }
+  .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; align-items: center; }
+  .btn { font: inherit; font-size: 15px; border-radius: 9px; padding: 9px 20px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper-2); cursor: pointer; transition: .15s; }
+  .btn:hover { background: #000; }
+  .btn[disabled] { opacity: .38; cursor: not-allowed; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-2); }
+  .btn.ghost:hover { border-color: var(--ink); background: var(--paper); }
+  .btn.seal { background: var(--seal); border-color: var(--seal); }
+  .btn.seal:hover { background: #8d2a19; }
+  .btn.go { background: var(--green); border-color: var(--green); }
+  .btn.go:hover { background: #245239; }
+  .btn.small { font-size: 13px; padding: 6px 13px; }
+  .hintline { font-size: 12.5px; color: var(--ink-3); margin: 10px 0 0; }
+  kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 4px; padding: 1px 5px; background: var(--paper); }
+
+  /* ---------- source with evidence ---------- */
+  .source { margin-top: 16px; border-top: 1px dashed var(--line-2); padding-top: 14px; }
+  .source .label { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 7px; display: flex; justify-content: space-between; gap: 10px; }
+  .source .text { font-size: 17px; line-height: 2.1; white-space: pre-wrap; color: var(--ink); max-height: 260px; overflow: auto; }
+  .source mark { background: none; border-bottom: 2.5px solid var(--gold); padding-bottom: 1px; color: inherit; cursor: pointer; transition: background .15s; border-radius: 2px 2px 0 0; }
+  .source mark[data-c="0"] { border-bottom-color: #a5331f; }
+  .source mark[data-c="1"] { border-bottom-color: #2c6249; }
+  .source mark[data-c="2"] { border-bottom-color: #a9842f; }
+  .source mark[data-c="3"] { border-bottom-color: #4a5f8a; }
+  .source mark[data-c="4"] { border-bottom-color: #7a4a72; }
+  .source mark.hot { background: rgba(169,132,47,.2); }
+
+  /* ---------- record ---------- */
+  .rec-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .rec-id { font-family: var(--mono); font-size: 11px; color: var(--ink-3); direction: ltr; }
+  .state { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; border: 1px solid var(--line-2); color: var(--ink-2); white-space: nowrap; }
+  .state.pending { border-color: var(--gold); color: #8a6a1e; background: #fbf3df; }
+  .state.approved { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+  .state.rejected { border-color: var(--seal); color: var(--seal); background: var(--seal-soft); }
+  .state.committed { border-color: var(--ink); color: var(--paper-2); background: var(--ink); }
+  .fields { margin: 14px 0 0; }
+  .field { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px dotted var(--line-2); align-items: start; }
+  .field:last-child { border-bottom: 0; }
+  .field .k { font-size: 13px; color: var(--ink-2); padding-top: 4px; }
+  .field .v { min-height: 26px; }
+  .field input {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 3px 7px; margin: -4px -7px;
+  }
+  .field input:hover { border-color: var(--line); }
+  .field input:focus { outline: none; border-color: var(--ink-3); background: #fff; }
+  .field .meter { height: 3px; background: var(--paper-3); border-radius: 2px; margin-top: 6px; width: 84px; overflow: hidden; }
+  .field .meter i { display: block; height: 100%; background: var(--ink-3); }
+  .field .conf { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); margin-top: 3px; direction: ltr; text-align: right; }
+  .field.missing input { border-color: var(--seal); border-style: dashed; background: #fdf4f2; }
+  .field.missing .k::after { content: " مطلوب"; color: var(--seal); font-size: 11px; }
+  .field .from { font-size: 11.5px; color: var(--ink-3); margin-top: 4px; }
+  .field .from q { font-family: var(--sans); color: var(--ink-2); }
+  .field.amended .from::before { content: "✎ "; color: var(--seal); }
+  .notes { margin: 12px 0 0; padding: 9px 12px; background: #fbf5e6; border: 1px solid #eadfbf; border-radius: 8px; font-size: 13px; color: #6d5a22; }
+
+  /* ---------- stamp ---------- */
+  .rec-left { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+  .stamp {
+    width: 86px; height: 86px; border-radius: 50%; border: 2.5px double var(--green); color: var(--green);
+    display: grid; place-items: center; text-align: center; transform: rotate(-9deg); opacity: .68;
+    mix-blend-mode: multiply; pointer-events: none; animation: press .34s cubic-bezier(.2,1.6,.4,1) both;
+  }
+  .stamp span { font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.1; display: block; }
+  .stamp small { font-family: var(--mono); font-size: 8px; letter-spacing: .06em; display: block; margin-top: 2px; }
+  .stamp.rej { border-color: var(--seal); color: var(--seal); opacity: .6; }
+  @keyframes press { from { transform: rotate(-9deg) scale(1.7); opacity: 0; } to { transform: rotate(-9deg) scale(1); } }
+
+  /* ---------- receipt ---------- */
+  .receipt {
+    margin-top: 18px; background: #fffdf6; border: 1px solid var(--line-2); border-radius: 4px; padding: 16px 18px 34px;
+    font-family: var(--mono); font-size: 12px; color: #2a2823; position: relative;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), 94% 100%, 88% calc(100% - 9px), 82% 100%, 76% calc(100% - 9px), 70% 100%, 64% calc(100% - 9px), 58% 100%, 52% calc(100% - 9px), 46% 100%, 40% calc(100% - 9px), 34% 100%, 28% calc(100% - 9px), 22% 100%, 16% calc(100% - 9px), 10% 100%, 4% calc(100% - 9px), 0 100%);
+  }
+  .receipt h3 { font-family: var(--serif); font-size: 16px; margin: 0 0 10px; letter-spacing: 0; }
+  .receipt dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; margin: 0; }
+  .receipt dt { color: #7d766a; white-space: nowrap; }
+  .receipt dd { margin: 0; overflow-wrap: anywhere; }
+  .receipt .digest { direction: ltr; text-align: left; font-size: 10.5px; color: #5c564c; letter-spacing: -.1px; }
+  .receipt .ok { color: var(--green); font-weight: 700; }
+
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed; inset-inline-start: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: var(--paper-2); font-size: 14px; padding: 11px 20px; border-radius: 10px;
+    box-shadow: 0 16px 40px -20px #000; opacity: 0; pointer-events: none; transition: .25s; max-width: 90vw; z-index: 50;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.bad { background: var(--seal); }
+  .toast.good { background: var(--green); }
+
+  /* ---------- ledger + rules ---------- */
+  .ledger-rows { display: grid; gap: 0; margin-top: 6px; }
+  .row { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 12px; padding: 9px 2px; border-bottom: 1px dotted var(--line-2); align-items: center; font-size: 13.5px; cursor: pointer; }
+  .row:hover { background: var(--paper); }
+  .row .prev { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .meta { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); direction: ltr; }
+  .empty { color: var(--ink-3); font-size: 14px; padding: 10px 0; }
+  .rules { display: grid; gap: 10px; margin-top: 6px; }
+  .rule { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px dotted var(--line-2); }
+  .rule:last-child { border-bottom: 0; }
+  .rule b { font-weight: 600; }
+  .rule p { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
+  .rule .out { font-family: var(--mono); font-size: 11.5px; color: var(--seal); margin-top: 5px; direction: ltr; text-align: left; display: none; }
+  .rule .out.show { display: block; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 3px double var(--line-2); color: var(--ink-3); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+  footer code { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="brand"><span class="mark">إقرار</span><span class="sub">iqrar</span></div>
+    <p class="tagline">رسالة عربية أو صورة تتحوّل إلى سجل مُهيكل. لا يُثبَّت السجل إلا بعد أن يوافق عليه إنسان، مرة واحدة.</p>
+    <span class="spacer"></span>
+    <span class="badge">يعمل محليًا · بدون أي API مدفوع</span>
+  </header>
+
+  <nav class="rail" aria-label="مراحل الخط">
+    <div class="stage" data-stage="1"><span class="dot">١</span><span class="name">اقرأ</span><span class="hint">read</span></div>
+    <div class="stage" data-stage="2"><span class="dot">٢</span><span class="name">استخرج</span><span class="hint">extract</span></div>
+    <div class="stage" data-stage="3"><span class="dot">٣</span><span class="name">وافق</span><span class="hint">hold</span></div>
+    <div class="stage" data-stage="4"><span class="dot">٤</span><span class="name">ثبّت</span><span class="hint">commit</span></div>
+  </nav>
+
+  <main class="grid">
+    <!-- ============ input ============ -->
+    <section class="card" id="inputCard">
+      <h2>المدخل</h2>
+      <p class="kicker">input</p>
+
+      <div class="chips" id="schemaChips" role="group" aria-label="نوع السجل"></div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-tab="text">نص عربي</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="image">صورة فاتورة</button>
+      </div>
+
+      <div id="panelText">
+        <textarea id="text" dir="auto" placeholder="اكتب رسالة عربية… مثال: دفعت ١٢٠٠ جنيه في سوق الخضار امبارح"></textarea>
+        <div class="chips" id="samples" style="margin-top:10px"></div>
+        <div class="actions">
+          <button class="btn" id="submitBtn">اقرأ واستخرج</button>
+          <span class="hintline"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+        </div>
+      </div>
+
+      <div id="panelImage" hidden>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="image/*">
+          <img id="preview" hidden alt="">
+          <span id="dropLabel">أفلت صورة فاتورة هنا أو اضغط للاختيار<br><small style="font-family:var(--mono);font-size:11px">PNG · JPG · WEBP — تُقرأ محليًا بـ Tesseract</small></span>
+        </label>
+        <div class="actions">
+          <button class="btn" id="ocrBtn" disabled>اقرأ الصورة</button>
+          <button class="btn ghost small" id="sampleImg">جرّب فاتورة جاهزة</button>
+        </div>
+      </div>
+
+      <div class="source" id="sourceBox" hidden>
+        <div class="label"><span>ما قرأه المحرّك</span><span id="sourceKind"></span></div>
+        <div class="text" id="sourceText"></div>
+      </div>
+    </section>
+
+    <!-- ============ record ============ -->
+    <section class="card stamped" id="recordCard">
+      <div class="rec-head">
+        <div>
+          <h2>السجل</h2>
+          <p class="kicker" style="margin-bottom:0">record</p>
+        </div>
+        <div class="rec-left">
+          <div id="stampHost"></div>
+          <span class="state" id="stateChip">فارغ</span>
+          <div class="rec-id" id="recId"></div>
+        </div>
+      </div>
+      <div id="fieldsHost"><p class="empty">لا يوجد سجل بعد. اكتب رسالة على اليمين واضغط «اقرأ واستخرج».</p></div>
+      <div class="notes" id="notes" hidden></div>
+      <div class="actions" id="recordActions" hidden>
+        <button class="btn go" id="approveBtn">اعتماد</button>
+        <button class="btn ghost" id="rejectBtn">رفض</button>
+        <span class="hintline" id="actionHint"></span>
+      </div>
+      <div class="actions" id="commitRow" hidden>
+        <button class="btn" id="commitBtn">ثبّت السجل</button>
+        <span class="hintline">التثبيت مرة واحدة، ولا رجعة بعده.</span>
+      </div>
+      <div id="receiptHost"></div>
+    </section>
+  </main>
+
+  <section class="card" id="ledgerCard">
+    <h2>دفتر السجلات</h2>
+    <p class="kicker">ledger · append-only</p>
+    <div class="ledger-rows" id="ledgerRows"><p class="empty">فارغ حتى الآن.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>القواعد، وهي قابلة للتجربة</h2>
+    <p class="kicker">rules · enforced by the types</p>
+    <div class="rules" id="rules">
+      <div class="rule">
+        <div><b>سجل غير معتمد لا يمكن تثبيته</b><p>دالة التثبيت لا تقبل إلا سجلًا معتمدًا، نوعًا لا تعليقًا.</p><div class="out" data-out="r1"></div></div>
+        <button class="btn ghost small" data-try="r1">جرّب</button>
+      </div>
+      <div class="rule">
+        <div><b>التثبيت يحدث مرة واحدة</b><p>السجل المُثبَّت لا يُثبَّت ثانية، لا في الذاكرة ولا في الدفتر.</p><div class="out" data-out="r2"></div></div>
+        <button class="btn ghost small" data-try="r2">جرّب</button>
+      </div>
+      <div class="rule">
+        <div><b>المرفوض لا يعود</b><p>لا يوجد طريق من «مرفوض» إلى «معتمد»: النوع نفسه لا يملك هذه الدالة.</p><div class="out" data-out="r3"></div></div>
+        <button class="btn ghost small" data-try="r3">جرّب</button>
+      </div>
+      <div class="rule">
+        <div><b>نفس المدخل مرتين = سجل واحد</b><p>الإرسال المتكرر يعيد السجل الموجود بدلًا من إنشاء نسخة ثانية.</p><div class="out" data-out="r4"></div></div>
+        <button class="btn ghost small" data-try="r4">جرّب</button>
+      </div>
+      <div class="rule">
+        <div><b>لا اعتماد قبل اكتمال الحقول</b><p>حقل مطلوب فارغ يمنع الاعتماد، ويُملأ بالتعديل اليدوي أولًا.</p><div class="out" data-out="r5"></div></div>
+        <button class="btn ghost small" data-try="r5">جرّب</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>إقرار <code>0.1.0</code> · MIT · يعمل بدون شبكة</span>
+    <span id="apiState"><code>GET /api/health</code></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const state = {
+    schemas: [],
+    schema: null,
+    record: null,
+    receipt: null,
+    imageData: null,
+    tab: "text",
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, props = {}, ...kids) => {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === "class") node.className = v;
+      else if (k === "text") node.textContent = v;
+      else if (k.startsWith("data-")) node.setAttribute(k, v);
+      else node.setAttribute(k, v);
+    }
+    for (const kid of kids) node.append(kid);
+    return node;
+  };
+
+  const CURRENCY_AR = { EGP: "جنيه", USD: "دولار", SAR: "ريال", AED: "درهم", EUR: "يورو", KWD: "دينار" };
+  const STATE_AR = { pending: "بانتظار الموافقة", approved: "معتمد", rejected: "مرفوض", committed: "مُثبَّت" };
+
+  function fmtNum(n) {
+    const [whole, frac] = String(n).split(".");
+    const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return frac ? grouped + "." + frac : grouped;
+  }
+
+  function display(field, value) {
+    if (value == null) return "";
+    if (field.type === "money") {
+      return `${fmtNum(value.v.amount)} ${CURRENCY_AR[value.v.currency] || value.v.currency}`;
+    }
+    if (field.type === "date") {
+      const d = new Date(value.v + "T00:00:00");
+      return d.toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    }
+    if (field.type === "time") return value.v.slice(0, 5);
+    if (field.type === "boolean") return value.v ? "نعم" : "لا";
+    return String(value.v);
+  }
+
+  function editable(field, value) {
+    if (value == null) return "";
+    if (field.type === "money") return `${value.v.amount} ${value.v.currency}`;
+    return String(value.v);
+  }
+
+  function toast(message, kind = "") {
+    const node = $("toast");
+    node.textContent = message;
+    node.className = "toast show " + kind;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => { node.className = "toast " + kind; }, 3600);
+  }
+
+  async function api(path, body) {
+    const response = await fetch(path, {
+      method: body ? "POST" : "GET",
+      headers: body ? { "Content-Type": "application/json" } : {},
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const error = new Error((data.error && data.error.message) || response.statusText);
+      error.type = (data.error && data.error.type) || "Error";
+      error.status = response.status;
+      throw error;
+    }
+    return data;
+  }
+
+  /* ---------- stages ---------- */
+  function stages(now) {
+    document.querySelectorAll(".stage").forEach((node) => {
+      const n = Number(node.dataset.stage);
+      node.classList.toggle("done", n < now);
+      node.classList.toggle("now", n === now);
+    });
+  }
+
+  /* ---------- schemas ---------- */
+  async function loadSchemas() {
+    const data = await api("/api/schemas");
+    state.schemas = data.schemas;
+    state.schema = state.schemas[0];
+    const chips = $("schemaChips");
+    chips.replaceChildren(...state.schemas.map((schema) =>
+      el("button", { class: "chip", "data-schema": schema.name, "aria-pressed": String(schema.name === state.schema.name), text: schema.title })
+    ));
+    chips.onclick = (event) => {
+      const button = event.target.closest("[data-schema]");
+      if (!button) return;
+      state.schema = state.schemas.find((s) => s.name === button.dataset.schema);
+      chips.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === button)));
+      renderSamples();
+      $("text").value = state.schema.sample || "";
+      clearRecord();
+      refreshLedger();
+    };
+    renderSamples();
+    $("text").value = state.schema.sample || "";
+  }
+
+  function renderSamples() {
+    const host = $("samples");
+    const samples = [state.schema.sample, ...(state.schema.name === "bookkeeping_entry" ? ["اشتريت أسمنت بـ ٤٥٠٠ جنيه من محل البناء يوم ١٢ ديسمبر"] : [])];
+    host.replaceChildren(...samples.filter(Boolean).map((text) =>
+      el("button", { class: "chip", "data-sample": text, text: text.length > 42 ? text.slice(0, 42) + "…" : text })
+    ));
+    host.onclick = (event) => {
+      const button = event.target.closest("[data-sample]");
+      if (button) $("text").value = button.dataset.sample;
+    };
+  }
+
+  /* ---------- record rendering ---------- */
+  function clearRecord() {
+    state.record = null;
+    state.receipt = null;
+    $("fieldsHost").innerHTML = '<p class="empty">لا يوجد سجل بعد. اكتب رسالة على اليمين واضغط «اقرأ واستخرج».</p>';
+    $("stateChip").textContent = "فارغ";
+    $("stateChip").className = "state";
+    $("recId").textContent = "";
+    $("notes").hidden = true;
+    $("recordActions").hidden = true;
+    $("commitRow").hidden = true;
+    $("receiptHost").replaceChildren();
+    $("stampHost").replaceChildren();
+    $("sourceBox").hidden = true;
+    stages(1);
+  }
+
+  function renderRecord(payload) {
+    const record = payload.record || payload;
+    state.record = record;
+    const schema = record.schema;
+    const byName = Object.fromEntries(schema.fields.map((f) => [f.name, f]));
+
+    $("stateChip").textContent = STATE_AR[record.state] || record.state;
+    $("stateChip").className = "state " + record.state;
+    $("recId").textContent = record.id;
+    stages(record.state === "pending" ? 3 : record.state === "committed" ? 5 : 3);
+
+    /* source with evidence */
+    const source = record.source || {};
+    $("sourceBox").hidden = false;
+    $("sourceKind").textContent = source.kind === "image" ? "من صورة · OCR" : "نص";
+    const host = $("sourceText");
+    host.replaceChildren();
+    const marks = (record.evidence || []).filter((e) => e.start >= 0).sort((a, b) => a.start - b.start);
+    let cursor = 0;
+    const order = Object.keys(record.values || {});
+    marks.forEach((mark) => {
+      if (mark.start < cursor || mark.end > (source.text || "").length) return;
+      if (mark.start > cursor) host.append(document.createTextNode(source.text.slice(cursor, mark.start)));
+      const index = Math.max(0, order.indexOf(mark.field)) % 5;
+      const node = el("mark", { "data-field": mark.field, "data-c": String(index), title: `${byName[mark.field]?.label || mark.field} · ${mark.rule}`, text: source.text.slice(mark.start, mark.end) });
+      node.onclick = () => flashField(mark.field);
+      host.append(node);
+      cursor = mark.end;
+    });
+    if (cursor < (source.text || "").length) host.append(document.createTextNode(source.text.slice(cursor)));
+
+    /* fields */
+    const fields = $("fieldsHost");
+    fields.replaceChildren();
+    const list = el("div", { class: "fields" });
+    schema.fields.forEach((field) => {
+      const value = record.values[field.name];
+      const missing = record.missing.includes(field.name);
+      const conf = record.confidence[field.name];
+      const amended = (record.amended || []).includes(field.name);
+      const wrap = el("div", { class: "field" + (missing ? " missing" : "") + (amended ? " amended" : "") });
+      wrap.dataset.field = field.name;
+      wrap.append(el("div", { class: "k", text: field.label }));
+
+      const vbox = el("div", { class: "v" });
+      const input = el("input", { type: "text", dir: "auto", value: display(field, value), "data-raw": editable(field, value) });
+      input.disabled = record.state !== "pending";
+      input.addEventListener("focus", () => highlight(field.name));
+      input.addEventListener("change", () => amend(field, input.value));
+      input.addEventListener("keydown", (event) => { if (event.key === "Enter") input.blur(); });
+      vbox.append(input);
+
+      if (conf != null && record.state === "pending") {
+        const meter = el("div", { class: "meter" });
+        meter.append(el("i", { style: `width:${Math.round(conf * 100)}%` }));
+        vbox.append(meter, el("div", { class: "conf", text: `confidence ${conf.toFixed(2)}` }));
+      }
+      const ev = (record.evidence || []).find((e) => e.field === field.name);
+      if (ev) {
+        const from = el("div", { class: "from" });
+        from.append(document.createTextNode(amended ? "عُدّل يدويًا · " : "من النص: "));
+        from.append(el("q", { text: ev.text }));
+        vbox.append(from);
+      } else if (amended) {
+        vbox.append(el("div", { class: "from", text: "عُدّل يدويًا" }));
+      }
+      wrap.append(vbox);
+      list.append(wrap);
+    });
+    fields.append(list);
+
+    const notes = $("notes");
+    if ((record.notes || []).length) {
+      notes.hidden = false;
+      notes.textContent = record.notes.join(" · ");
+    } else {
+      notes.hidden = true;
+    }
+
+    /* actions */
+    const actions = $("recordActions");
+    actions.hidden = record.state !== "pending";
+    $("approveBtn").disabled = (record.missing || []).length > 0;
+    $("actionHint").textContent = (record.missing || []).length
+      ? `لا يمكن الاعتماد قبل ملء: ${record.missing.map((m) => byName[m]?.label || m).join("، ")}`
+      : "الاعتماد يجمّد القيم كما هي الآن.";
+    $("commitRow").hidden = record.state !== "approved";
+    $("stampHost").replaceChildren();
+    if (record.state === "approved" || record.state === "committed") {
+      $("stampHost").append(stamp("مُعتمَد", record.approved_by || "owner"));
+    }
+    if (record.state === "rejected") {
+      $("stampHost").append(stamp("مرفوض", record.rejected_by || "owner", true));
+    }
+    $("receiptHost").replaceChildren();
+    if (record.receipt) renderReceipt(record.receipt);
+    refreshLedger();
+  }
+
+  function stamp(label, who, rejected = false) {
+    const node = el("div", { class: "stamp" + (rejected ? " rej" : "") });
+    node.append(el("div", {}, el("span", { text: label }), el("small", { text: who })));
+    return node;
+  }
+
+  function highlight(field) {
+    document.querySelectorAll(".source mark").forEach((m) => m.classList.toggle("hot", m.dataset.field === field));
+  }
+
+  function flashField(field) {
+    const node = document.querySelector(`.field[data-field="${field}"]`);
+    if (!node) return;
+    node.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    node.querySelector("input")?.focus({ preventScroll: true });
+    highlight(field);
+  }
+
+  function renderReceipt(receipt) {
+    const host = $("receiptHost");
+    const card = el("div", { class: "receipt" });
+    card.append(el("h3", { text: "إيصال تثبيت" }));
+    const dl = el("dl");
+    const rows = [
+      ["السجل", receipt.id],
+      ["الترتيب", String(receipt.sequence)],
+      ["اعتمد", receipt.approved_by],
+      ["ثبّت", receipt.committed_by],
+      ["الوقت", new Date(receipt.committed_at).toLocaleString("ar-EG")],
+    ];
+    rows.forEach(([k, v]) => { dl.append(el("dt", { text: k }), el("dd", { text: v })); });
+    const digest = el("div", { class: "digest", text: receipt.payload_digest });
+    dl.append(el("dt", { text: "بصمة" }), el("dd", {}, digest));
+    card.append(dl, el("p", { class: "ok", style: "margin:10px 0 0", text: "✓ كُتب في الدفتر مرة واحدة" }));
+    host.append(card);
+  }
+
+  /* ---------- actions ---------- */
+  async function submitText() {
+    const text = $("text").value.trim();
+    if (!text) return toast("اكتب رسالة أولًا", "bad");
+    await submit({ schema: state.schema.name, text });
+  }
+
+  async function submitImage() {
+    if (!state.imageData) return toast("اختر صورة أولًا", "bad");
+    await submit({ schema: state.schema.name, image: state.imageData });
+  }
+
+  async function submit(body) {
+    const buttons = [$("submitBtn"), $("ocrBtn")];
+    buttons.forEach((b) => (b.disabled = true));
+    try {
+      const payload = await api("/api/submit", body);
+      renderRecord(payload);
+      if (payload.note) toast(payload.note, "good");
+      else toast("تم الاستخراج. راجع القيم ثم اعتمد.", "good");
+    } catch (error) {
+      toast(error.message, "bad");
+    } finally {
+      buttons.forEach((b) => (b.disabled = false));
+      $("ocrBtn").disabled = !state.imageData;
+    }
+  }
+
+  async function amend(field, value) {
+    if (!state.record) return;
+    try {
+      const payload = await api("/api/amend", { schema: state.schema.name, record_id: state.record.id, field: field.name, value });
+      renderRecord(payload);
+      toast("تم التعديل قبل الاعتماد", "good");
+    } catch (error) {
+      toast(error.message, "bad");
+      renderRecord({ record: state.record });
+    }
+  }
+
+  async function approve() {
+    try {
+      const payload = await api("/api/approve", { schema: state.schema.name, record_id: state.record.id, by: "owner" });
+      renderRecord(payload);
+      stages(4);
+      toast("اعتُمد. صار التثبيت ممكنًا.", "good");
+    } catch (error) { toast(error.message, "bad"); }
+  }
+
+  async function reject() {
+    try {
+      const payload = await api("/api/reject", { schema: state.schema.name, record_id: state.record.id, by: "owner", reason: "غير مطابق" });
+      renderRecord(payload);
+      toast("رُفض السجل. لا يمكن اعتماده بعد الرفض.", "bad");
+    } catch (error) { toast(error.message, "bad"); }
+  }
+
+  async function commit() {
+    try {
+      const payload = await api("/api/commit", { schema: state.schema.name, record_id: state.record.id, by: "owner" });
+      state.receipt = payload.receipt;
+      renderRecord(payload.record);
+      stages(4);
+      document.querySelectorAll(".stage").forEach((n) => n.classList.add("done"));
+      toast("ثُبّت السجل في الدفتر.", "good");
+    } catch (error) { toast(error.message, "bad"); }
+  }
+
+  /* ---------- ledger ---------- */
+  async function refreshLedger() {
+    try {
+      const data = await api(`/api/records?schema=${encodeURIComponent(state.schema.name)}&limit=8`);
+      const host = $("ledgerRows");
+      if (!data.records.length) {
+        host.innerHTML = '<p class="empty">فارغ حتى الآن.</p>';
+        return;
+      }
+      host.replaceChildren(...data.records.map((row) => {
+        const node = el("div", { class: "row", "data-id": row.id });
+        node.append(el("span", { class: "state " + row.state, text: STATE_AR[row.state] || row.state }));
+        node.append(el("span", { class: "prev", text: row.preview || row.id }));
+        node.append(el("span", { class: "meta", text: `#${row.receipt_sequence ?? "—"} · ${row.id.slice(-6)}` }));
+        node.onclick = () => loadRecord(row.id);
+        return node;
+      }));
+    } catch (error) { /* the ledger strip is decoration; stay quiet */ }
+  }
+
+  async function loadRecord(id) {
+    try {
+      const payload = await api("/api/record", { schema: state.schema.name, record_id: id });
+      const record = payload.record;
+      if (record.source) {
+        $("sourceBox").hidden = false;
+        $("sourceText").textContent = record.source.text;
+        $("sourceKind").textContent = record.source.kind === "image" ? "من صورة · OCR" : "نص";
+      }
+      renderRecord({ record });
+      if (record.receipt) renderReceipt(record.receipt);
+    } catch (error) { toast(error.message, "bad"); }
+  }
+
+  /* ---------- rule demonstrations ---------- */
+  async function tryRule(name) {
+    const out = document.querySelector(`[data-out="${name}"]`);
+    const show = (text) => { out.textContent = text; out.classList.add("show"); };
+    try {
+      if (name === "r1") {
+        if (!state.record) return show("اعمل سجلًا أولًا من اليمين.");
+        if (state.record.state === "committed") {
+          const created = await api("/api/submit", { schema: state.schema.name, text: "تجربة: محاولة تثبيت سجل غير معتمد " + Date.now() });
+          show(await expectRefusal("/api/commit", { schema: state.schema.name, record_id: created.record.id }));
+          return;
+        }
+        show(await expectRefusal("/api/commit", { schema: state.schema.name, record_id: state.record.id }));
+      }
+      if (name === "r2") {
+        const target = state.receipt ? state.receipt.id : state.record && state.record.state === "committed" ? state.record.id : null;
+        if (!target) return show("ثبّت سجلًا أولًا، ثم جرّب تثبيته مرة ثانية.");
+        show(await expectRefusal("/api/commit", { schema: state.schema.name, record_id: target }));
+      }
+      if (name === "r3") {
+        const rejected = await api("/api/submit", { schema: state.schema.name, text: "تجربة رفض: " + Date.now() });
+        await api("/api/reject", { schema: state.schema.name, record_id: rejected.record.id, by: "owner", reason: "تجربة" });
+        show(await expectRefusal("/api/approve", { schema: state.schema.name, record_id: rejected.record.id, by: "owner" }));
+        refreshLedger();
+      }
+      if (name === "r5") {
+        const incomplete = await api("/api/submit", { schema: "bookkeeping_entry", text: "امبارح رحت السوق ورجعت" });
+        show(await expectRefusal("/api/approve", { schema: "bookkeeping_entry", record_id: incomplete.record.id, by: "owner" }));
+        refreshLedger();
+      }
+      if (name === "r4") {
+        const text = $("text").value.trim() || state.schema.sample;
+        const first = await api("/api/submit", { schema: state.schema.name, text });
+        const second = await api("/api/submit", { schema: state.schema.name, text });
+        show(`نفس المعرّف في المرتين: ${first.record.id === second.record.id ? "نعم" : "لا"} — ${second.note || "سجل جديد"}`);
+        refreshLedger();
+      }
+    } catch (error) {
+      show(error.type + ": " + error.message);
+    }
+  }
+
+  async function expectRefusal(path, body) {
+    try {
+      await api(path, body);
+      return "لم يُرفض! هذه مشكلة.";
+    } catch (error) {
+      return error.type + ": " + error.message;
+    }
+  }
+
+  /* ---------- wiring ---------- */
+  function wire() {
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.onclick = () => {
+        state.tab = tab.dataset.tab;
+        document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+        $("panelText").hidden = state.tab !== "text";
+        $("panelImage").hidden = state.tab !== "image";
+      };
+    });
+
+    $("submitBtn").onclick = submitText;
+    $("ocrBtn").onclick = submitImage;
+    $("approveBtn").onclick = approve;
+    $("rejectBtn").onclick = reject;
+    $("commitBtn").onclick = commit;
+    $("text").addEventListener("keydown", (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") submitText();
+    });
+
+    const file = $("file");
+    file.onchange = () => {
+      const chosen = file.files && file.files[0];
+      if (chosen) loadImageFile(chosen);
+    };
+    const drop = $("drop");
+    ["dragover", "dragenter"].forEach((type) => drop.addEventListener(type, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+    ["dragleave", "drop"].forEach((type) => drop.addEventListener(type, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+    drop.addEventListener("drop", (e) => {
+      const chosen = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (chosen) loadImageFile(chosen);
+    });
+
+    $("sampleImg").onclick = async () => {
+      try {
+        const response = await fetch("sample-receipt.png");
+        const blob = await response.blob();
+        loadImageFile(new File([blob], "sample-receipt.png", { type: "image/png" }));
+        toast("فاتورة جاهزة: اضغط «اقرأ الصورة»");
+      } catch (error) { toast("لم أجد الصورة النموذجية", "bad"); }
+    };
+
+    document.querySelectorAll("[data-try]").forEach((button) => {
+      button.onclick = () => tryRule(button.dataset.try);
+    });
+
+    api("/api/health").then(() => {
+      $("apiState").innerHTML = "<code>GET /api/health</code> · متصل";
+    }).catch(() => {
+      $("apiState").innerHTML = "<code>GET /api/health</code> · لا اتصال";
+    });
+  }
+
+  function loadImageFile(chosen) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.imageData = reader.result;
+      const preview = $("preview");
+      preview.src = reader.result;
+      preview.hidden = false;
+      $("dropLabel").textContent = chosen.name + " · " + Math.round(chosen.size / 1024) + " كيلوبايت";
+      $("ocrBtn").disabled = false;
+      document.querySelector('.tab[data-tab="image"]').click();
+    };
+    reader.readAsDataURL(chosen);
+  }
+
+  wire();
+  clearRecord();
+  loadSchemas().catch((error) => toast("تعذّر تحميل المخططات: " + error.message, "bad"));
+})();
+</script>
+</body>
+</html>
